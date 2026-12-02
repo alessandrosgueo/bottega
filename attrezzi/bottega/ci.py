@@ -517,6 +517,7 @@ def _esamina_workflow(file: str, testo: str) -> list[Rischio]:
                     motivo_pr = f"parte su {evento} senza guardia in ogni job"
             elif evento not in (
                 "workflow_dispatch",
+                "repository_dispatch",
                 "schedule",
                 "workflow_call",
                 "issues",
@@ -632,6 +633,7 @@ def _esamina_workflow(file: str, testo: str) -> list[Rischio]:
                         motivo_pr = f"parte su {ev_nome} senza guardia in ogni job"
                 elif ev_nome not in (
                     "workflow_dispatch",
+                    "repository_dispatch",
                     "schedule",
                     "workflow_call",
                     "issues",
