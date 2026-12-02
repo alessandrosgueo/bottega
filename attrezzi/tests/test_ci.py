@@ -1148,3 +1148,33 @@ jobs:
 
 
 
+
+
+def test_repository_dispatch_non_parte_sui_rami_bottega():
+    # `repository_dispatch` gira solo sul ramo predefinito, come `schedule`: non è un evento dubbio (un progetto
+    # che chiede il suo giro notturno con un dispatch fermava ogni esecutore, 2026-12-02)
+    in_blocco = """
+name: produzione
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [giro-a-freddo]
+  workflow_dispatch:
+jobs:
+  prove:
+    runs-on: [self-hosted, produzione]
+    steps:
+      - run: echo ok
+"""
+    in_riga = """
+name: notte
+on: repository_dispatch
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+"""
+    assert rischi({"produzione.yml": in_blocco}) == []
+    assert rischi({"notte.yml": in_riga}) == []
